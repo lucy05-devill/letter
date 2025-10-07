@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Yashika — A Letter from Hrishabh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-start:#fff5f7;
+      --bg-end:#ffe8ec;
+      --card:#ffffff;
+      --accent:#ff6b8a;
+      --accent-light:#ff9db6;
+      --text:#1a1a1a;
+      --muted:#6b6b6b;
+      --shadow:rgba(255,107,138,0.15);
+    }
+    
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+    
+    html,body{
+      height:100%;
+      overflow-x:hidden;
+    }
+    
+    body{
+      font-family:'Inter',system-ui,-apple-system,sans-serif;
+      background:linear-gradient(135deg,var(--bg-start) 0%,var(--bg-end) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      position:relative;
+      min-height:100vh;
+    }
+    
+    /* Intro overlay */
+    #intro-overlay{
+      position:fixed;
+      inset:0;
+      background:linear-gradient(135deg,rgba(255,107,138,0.95) 0%,rgba(255,157,182,0.95) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+      opacity:1;
+      transition:opacity 0.8s ease-out;
+    }
+    
+    #intro-overlay.hide{
+      opacity:0;
+      pointer-events:none;
+    }
+    
+    .intro-content{
+      text-align:center;
+      color:white;
+      animation:fadeInUp 1s ease-out;
+    }
+    
+    .intro-content h2{
+      font-family:'Great Vibes',cursive;
+      font-size:clamp(2.5rem,8vw,5rem);
+      margin-bottom:1rem;
+      text-shadow:0 2px 20px rgba(0,0,0,0.2);
+    }
+    
+    .intro-content p{
+      font-size:clamp(1rem,3vw,1.3rem);
+      opacity:0.95;
+      margin-bottom:2rem;
+    }
+    
+    .enter-btn{
+      background:white;
+      color:var(--accent);
+      border:none;
+      padding:16px 40px;
+      border-radius:50px;
+      font-size:1.1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.3s ease;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .enter-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    }
+    
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    
+    /* Floating hearts background */
+    .floating-hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:1;
+      overflow:hidden;
+    }
+    
+    .heart-float{
+      position:absolute;
+      opacity:0.1;
+      animation:float linear infinite;
+    }
+    
+    @keyframes float{
+      0%{transform:translateY(100vh) rotate(0deg);opacity:0.1}
+      50%{opacity:0.2}
+      100%{transform:translateY(-100px) rotate(360deg);opacity:0}
+    }
+    
+    /* Main container */
+    .container{
+      max-width:900px;
+      width:100%;
+      z-index:10;
+      opacity:0;
+      animation:fadeIn 1s ease-out 0.3s forwards;
+    }
+    
+    @keyframes fadeIn{
+      to{opacity:1}
+    }
+    
+    .card{
+      background:var(--card);
+      border-radius:24px;
+      padding:clamp(24px,5vw,48px);
+      box-shadow:0 20px 60px rgba(0,0,0,0.08),0 0 0 1px rgba(0,0,0,0.02);
+      position:relative;
+      overflow:hidden;
+    }
+    
+    .card::before{
+      content:'';
+      position:absolute;
+      top:-50%;
+      right:-50%;
+      width:200%;
+      height:200%;
+      background:radial-gradient(circle,var(--shadow) 0%,transparent 70%);
+      opacity:0.3;
+      pointer-events:none;
+    }
+    
+    /* Header */
+    header{
+      display:flex;
+      gap:clamp(16px,3vw,24px);
+      align-items:center;
+      margin-bottom:clamp(24px,4vw,36px);
+      position:relative;
+    }
+    
+    .avatar{
+      width:clamp(60px,12vw,80px);
+      height:clamp(60px,12vw,80px);
+      border-radius:20px;
+      background:linear-gradient(135deg,var(--accent) 0%,var(--accent-light) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:clamp(28px,6vw,40px);
+      font-family:'Great Vibes',cursive;
+      box-shadow:0 10px 30px var(--shadow);
+      flex-shrink:0;
+    }
+    
+    .header-text h1{
+      font-family:'Great Vibes',cursive;
+      font-size:clamp(1.8rem,5vw,3rem);
+      color:var(--text);
+      margin-bottom:0.3rem;
+      line-height:1.2;
+    }
+    
+    .header-text p{
+      color:var(--muted);
+      font-size:clamp(0.85rem,2.5vw,1rem);
+      line-height:1.5;
+    }
+    
+    /* Letter area */
+    .letter-area{
+      background:linear-gradient(180deg,#fafafa 0%,#ffffff 100%);
+      border:2px dashed rgba(255,107,138,0.15);
+      padding:clamp(24px,5vw,36px);
+      border-radius:16px;
+      min-height:300px;
+      position:relative;
+      margin-bottom:clamp(20px,4vw,28px);
+    }
+    
+    .greeting{
+      font-family:'Great Vibes',cursive;
+      font-size:clamp(1.8rem,5vw,2.5rem);
+      color:var(--accent);
+      margin-bottom:0.3rem;
+    }
+    
+    .sub{
+      color:var(--muted);
+      font-style:italic;
+      margin-bottom:1.5rem;
+      font-size:clamp(0.95rem,2.5vw,1.1rem);
+    }
+    
+    .letter-content{
+      font-size:clamp(0.95rem,2.5vw,1.1rem);
+      line-height:1.8;
+      color:var(--text);
+      white-space:pre-wrap;
+    }
+    
+    .letter-content p{
+      margin-bottom:1.2rem;
+    }
+    
+    .letter-content em{
+      color:var(--accent);
+      font-style:italic;
+    }
+    
+    .letter-content strong{
+      color:var(--accent);
+      font-weight:600;
+    }
+    
+    .signature{
+      margin-top:2rem;
+      font-family:'Playfair Display',serif;
+      font-size:clamp(1rem,2.5vw,1.2rem);
+    }
+    
+    .signature strong{
+      font-size:clamp(1.2rem,3vw,1.5rem);
+      color:var(--accent);
+    }
+    
+    /* Cursor effect */
+    .cursor{
+      display:inline-block;
+      width:2px;
+      height:1.2em;
+      background:var(--accent);
+      margin-left:2px;
+      animation:blink 0.8s infinite;
+      vertical-align:text-bottom;
+    }
+    
+    @keyframes blink{
+      0%,50%{opacity:1}
+      51%,100%{opacity:0}
+    }
+    
+    /* Buttons */
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:clamp(10px,2vw,16px);
+      margin-bottom:clamp(16px,3vw,24px);
+    }
+    
+    button{
+      flex:1;
+      min-width:clamp(120px,30vw,150px);
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:clamp(12px,2.5vw,16px) clamp(16px,3vw,24px);
+      border-radius:12px;
+      font-weight:600;
+      font-size:clamp(0.9rem,2.3vw,1rem);
+      cursor:pointer;
+      transition:all 0.3s ease;
+      box-shadow:0 4px 12px var(--shadow);
+    }
+    
+    button:hover{
+      transform:translateY(-2px);
+      box-shadow:0 6px 20px var(--shadow);
+    }
+    
+    button:active{
+      transform:translateY(0);
+    }
+    
+    button.ghost{
+      background:transparent;
+      color:var(--accent);
+      border:2px solid var(--accent);
+      box-shadow:none;
+    }
+    
+    button.ghost:hover{
+      background:rgba(255,107,138,0.05);
+    }
+    
+    button:disabled{
+      opacity:0.6;
+      cursor:not-allowed;
+      transform:none !important;
+    }
+    
+    /* Footer */
+    footer{
+      color:var(--muted);
+      font-size:clamp(0.8rem,2vw,0.9rem);
+      line-height:1.6;
+      text-align:center;
+      padding:clamp(16px,3vw,20px);
+      background:rgba(255,107,138,0.03);
+      border-radius:12px;
+    }
+    
+    /* Canvas */
+    #hearts-canvas{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:100;
+    }
+    
+    /* Hidden state */
+    .hidden{
+      opacity:0;
+    }
+    
+    .visible{
+      opacity:1;
+      transition:opacity 0.5s ease;
+    }
+    
+    /* Mobile optimization */
+    @media (max-width:600px){
+      body{padding:16px}
+      .card{padding:20px}
+      header{flex-direction:row}
+      .actions{flex-direction:column}
+      button{min-width:100%}
+    }
+    
+    /* Print styles */
+    @media print{
+      body{background:white;padding:0}
+      .card{box-shadow:none;border:1px solid #ddd}
+      .actions,footer,#hearts-canvas,.floating-hearts,#intro-overlay{display:none}
+      .letter-content{font-size:12pt;line-height:1.6}
+    }
+  </style>
+</head>
+<body>
+  <!-- Intro overlay -->
+  <div id="intro-overlay">
+    <div class="intro-content">
+      <h2>For Yashika</h2>
+      <p>A heartfelt letter from Hrishabh</p>
+      <button class="enter-btn" id="enter-btn">Open Letter ♥</button>
+    </div>
+  </div>
+  
+  <!-- Floating hearts background -->
+  <div class="floating-hearts" id="floating-hearts"></div>
+  
+  <div class="container">
+    <div class="card">
+      <canvas id="hearts-canvas"></canvas>
+      
+      <header>
+        <div class="avatar">H</div>
+        <div class="header-text">
+          <h1>For Yashika</h1>
+          <p>A small, sincere letter crafted just for you — written by Hrishabh.</p>
+        </div>
+      </header>
+      
+      <main>
+        <div class="letter-area">
+          <div id="letter-container" class="hidden">
+            <div class="greeting">Hey Yashika,</div>
+            <div class="sub">Pyaari Betu,</div>
+            <div class="letter-content" id="letter-content"></div>
+          </div>
+        </div>
+        
+        <div class="actions">
+          <button id="reveal-btn">Reveal the Letter</button>
+          <button class="ghost" id="download-btn">Download / Print</button>
+          <button class="ghost" id="copy-btn">Copy Text</button>
+        </div>
+        
+        <footer>
+          💡 <strong>Pro tip:</strong> For a stronger personal touch, you can take a screenshot or print this letter. Or better yet, write it in your own handwriting — that personal touch means everything! Good luck, Hrishabh! ❤️
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Letter content
+    const letterText = `I'm really sorry if I ever scared or made you uncomfortable — that was never my intention. I just want to say something straight from my heart, so please read this once.
+
+When you swiped on Aisle, I honestly didn't know what destiny had planned. But today, I genuinely thank God that I met you. It felt like meeting someone truly <em>apna</em> — someone who just fits without even trying.
+
+Our choices, our conversations, even the little things like food or music — everything matched so naturally. I still remember when you told me you liked Pak dramas and sent that snap with the "Maryri" song… from that day, it became one of my favourites too.
+
+You once asked me what I like in you…
+Honestly, it's hard to pick just one thing.
+Your curls, your cuteness, your smile, your talks, your little <em>nakhre</em> — sab kuch itna genuine lagta hai. Even though we haven't met yet, you've already found a special place in my heart. Every time I think of you, it just feels like maybe… you're the one written in my destiny.
+
+I don't know if I'm right or wrong, but every night when I talk to God, I just say —
+"Please, make her mine if it's meant to be."
+
+I know you're not looking for a relationship right now — and I truly respect that. But still, I'd be lucky if you allow me to stay as your friend. Maybe I'm not perfect, but to me, <strong>you truly are.</strong>
+
+<div class="signature">With warmth and honesty,<br><strong>Hrishabh</strong></div>`;
+
+    // Elements
+    const introOverlay = document.getElementById('intro-overlay');
+    const enterBtn = document.getElementById('enter-btn');
+    const revealBtn = document.getElementById('reveal-btn');
+    const downloadBtn = document.getElementById('download-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const letterContainer = document.getElementById('letter-container');
+    const letterContent = document.getElementById('letter-content');
+    const canvas = document.getElementById('hearts-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let isRevealed = false;
+    
+    // Intro screen
+    enterBtn.addEventListener('click', () => {
+      introOverlay.classList.add('hide');
+      setTimeout(() => {
+        createFloatingHearts();
+      }, 500);
+    });
+    
+    // Create floating hearts background
+    function createFloatingHearts(){
+      const container = document.getElementById('floating-hearts');
+      for(let i = 0; i < 15; i++){
+        const heart = document.createElement('div');
+        heart.classList.add('heart-float');
+        heart.innerHTML = '♥';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+        heart.style.color = `rgba(255, 107, 138, ${Math.random() * 0.3 + 0.1})`;
+        heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(heart);
+      }
+    }
+    
+    // Typewriter effect
+    function typeWriter(text, element, speed = 30){
+      let i = 0;
+      const plainText = text.replace(/<[^>]*>/g, '');
+      
+      element.innerHTML = '';
+      letterContainer.classList.remove('hidden');
+      letterContainer.classList.add('visible');
+      
+      function type(){
+        if(i < plainText.length){
+          const char = plainText.charAt(i);
+          
+          // Find corresponding position in HTML
+          let htmlPos = 0;
+          let textPos = 0;
+          let currentHtml = '';
+          
+          while(textPos <= i && htmlPos < text.length){
+            if(text[htmlPos] === '<'){
+              const closePos = text.indexOf('>', htmlPos);
+              currentHtml += text.substring(htmlPos, closePos + 1);
+              htmlPos = closePos + 1;
+            } else {
+              currentHtml += text[htmlPos];
+              textPos++;
+              htmlPos++;
+            }
+          }
+          
+          element.innerHTML = currentHtml + '<span class="cursor"></span>';
+          i++;
+          setTimeout(type, speed);
+        } else {
+          element.innerHTML = text;
+        }
+      }
+      
+      type();
+    }
+    
+    // Reveal button
+    revealBtn.addEventListener('click', () => {
+      if(isRevealed) return;
+      isRevealed = true;
+      
+      revealBtn.textContent = 'Letter Revealed ♥';
+      revealBtn.disabled = true;
+      
+      typeWriter(letterText, letterContent, 25);
+      startHeartAnimation();
+    });
+    
+    // Download/Print button
+    downloadBtn.addEventListener('click', () => {
+      window.print();
+    });
+    
+    // Copy button
+    copyBtn.addEventListener('click', async () => {
+      const plainText = letterText.replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      
+      try {
+        await navigator.clipboard.writeText(`Hey Yashika,\nPyaari Betu,\n\n${plainText}`);
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '✓ Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 2000);
+      } catch(e) {
+        alert('Unable to copy. Please select and copy the text manually.');
+      }
+    });
+    
+    // Heart animation on canvas
+    function startHeartAnimation(){
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      
+      const hearts = [];
+      
+      class Heart {
+        constructor(){
+          this.x = Math.random() * canvas.width;
+          this.y = canvas.height + 50;
+          this.size = Math.random() * 20 + 15;
+          this.speedY = Math.random() * 2 + 1.5;
+          this.speedX = (Math.random() - 0.5) * 2;
+          this.alpha = 1;
+        }
+        
+        update(){
+          this.y -= this.speedY;
+          this.x += this.speedX;
+          this.alpha -= 0.005;
+        }
+        
+        draw(){
+          ctx.save();
+          ctx.globalAlpha = this.alpha;
+          ctx.fillStyle = '#ff6b8a';
+          ctx.font = `${this.size}px Arial`;
+          ctx.fillText('♥', this.x, this.y);
+          ctx.restore();
+        }
+        
+        isDead(){
+          return this.alpha <= 0 || this.y < -50;
+        }
+      }
+      
+      function animate(){
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        if(Math.random() < 0.1 && hearts.length < 50){
+          hearts.push(new Heart());
+        }
+        
+        for(let i = hearts.length - 1; i >= 0; i--){
+          hearts[i].update();
+          hearts[i].draw();
+          
+          if(hearts[i].isDead()){
+            hearts.splice(i, 1);
+          }
+        }
+        
+        requestAnimationFrame(animate);
+      }
+      
+      animate();
+    }
+    
+    // Resize canvas
+    window.addEventListener('resize', () => {
+      if(isRevealed){
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+    });
+    
+    // Console message
+    console.log('%c♥ Best of luck, Hrishabh! ♥', 'color:#ff6b8a;font-size:20px;font-weight:bold;');
+    console.log('%cI hope Yashika loves this letter!', 'color:#ff9db6;font-size:14px;');
+  </script>
+</body>
+</html>
